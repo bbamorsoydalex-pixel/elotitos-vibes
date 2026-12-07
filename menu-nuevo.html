@@ -1,73 +1,167 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Elotitos Vibes</title>
-
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nirvana and Kurt Cobain</title>
 <style>
-body{
-    margin:0;
-    font-family: Arial, Helvetica, sans-serif;
-    background-color:#000000; /* fondo negro */
-    color:#6ec6ff; /* letras azul */
-    text-align:center;
+:root{
+  --paper:#e8e0cc;
+  --ink:#1b1a17;
+  --tape:#d9c21f;
+  --blood:#8c2a1f;
+  --gray:#5c584d;
+  --dark:#2a2823;
 }
-
-h1{
-    margin-top:30px;
-    font-size:45px;
-    color:#6ec6ff;
+@media (prefers-color-scheme: dark){
+  :root{--paper:#1f1d19;--ink:#e8e0cc;--gray:#a39e8e;--dark:#121110}
 }
-
-.sub{
-    font-size:18px;
-    margin-bottom:40px;
-    color:#6ec6ff;
-}
-
-.contenedor{
-    width:90%;
-    max-width:900px;
-    margin:auto;
-}
-
-.imagen-menu{
-    width:100%;
-    margin-bottom:30px;
-    border-radius:20px;
-    box-shadow:0 8px 25px rgba(255,255,255,0.15);
-    transition:0.3s;
-}
-
-.imagen-menu:hover{
-    transform:scale(1.02);
-}
-
-.footer{
-    margin:40px 0;
-    font-size:14px;
-    color:#6ec6ff;
-}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Georgia,"Times New Roman",serif;line-height:1.7;font-size:18px}
+h1,h2,h3,nav,.date{font-family:"Courier New",Courier,monospace}
+header{background:var(--dark);color:#e8e0cc;padding:12vh 6vw 8vh;border-bottom:10px solid var(--tape);position:relative;overflow:hidden}
+header::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(-8deg,transparent 0 38px,rgba(255,255,255,.03) 38px 40px);pointer-events:none}
+h1{font-size:clamp(3rem,13vw,9rem);line-height:.9;margin:0;letter-spacing:-.04em;font-weight:900;transform:rotate(-2deg);transform-origin:left}
+h1 span{display:block;font-size:.3em;letter-spacing:.02em;color:var(--tape);margin-top:.6em;transform:rotate(1.5deg);font-weight:400}
+.tagline{max-width:34ch;margin:3rem 0 0;font-size:1.1rem;color:#cfc8b4}
+nav{position:sticky;top:0;background:var(--tape);color:#1b1a17;display:flex;gap:1.5rem;padding:.7rem 6vw;overflow-x:auto;white-space:nowrap;z-index:5;font-size:.9rem}
+nav a{color:inherit;text-decoration:none;font-weight:700}
+nav a:hover,nav a:focus-visible{text-decoration:underline;outline:none}
+main{max-width:860px;margin:0 auto;padding:0 6vw}
+section{padding:5rem 0 1rem}
+h2{font-size:clamp(1.8rem,5vw,2.8rem);margin:0 0 1.5rem;line-height:1.1;border-left:10px solid var(--blood);padding-left:1rem}
+p{margin:0 0 1.2rem;max-width:68ch}
+.members{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.5rem;margin:2rem 0}
+.member{border:3px solid var(--ink);padding:1.2rem}
+.member:nth-child(2){transform:rotate(1deg)}
+.member:nth-child(1){transform:rotate(-1deg)}
+.member h3{margin:0 0 .3rem;font-size:1.1rem}
+.member p{font-size:.95rem;margin:0;color:var(--gray)}
+.albums{list-style:none;padding:0;margin:2rem 0}
+.albums li{display:grid;grid-template-columns:5.5rem 1fr;gap:1rem;padding:1rem 0;border-top:2px dashed var(--gray)}
+.albums li:last-child{border-bottom:2px dashed var(--gray)}
+.date{font-weight:700;font-size:1.3rem;color:var(--blood)}
+.albums b{display:block;font-size:1.15rem}
+.albums span{color:var(--gray);font-size:.95rem}
+details{border:3px solid var(--ink);margin:1.5rem 0;padding:0 1.2rem}
+summary{cursor:pointer;font-family:"Courier New",monospace;font-weight:700;padding:1rem 0;list-style:none}
+summary::before{content:"+ ";color:var(--blood)}
+details[open] summary::before{content:"– "}
+summary:focus-visible{outline:3px solid var(--tape)}
+.timeline{border-left:4px solid var(--ink);margin:2rem 0 2rem .5rem;padding-left:1.5rem}
+.timeline div{margin-bottom:1.5rem;position:relative}
+.timeline div::before{content:"";position:absolute;left:calc(-1.5rem - 10px);top:.55rem;width:16px;height:16px;background:var(--tape);border:3px solid var(--ink);border-radius:50%}
+.timeline .date{display:block;font-size:1rem}
+.death{background:var(--dark);color:#e8e0cc;margin:5rem calc(-6vw) 0;padding:4rem 6vw;border-top:10px solid var(--blood)}
+.death h2{border-color:var(--tape)}
+.death .date{color:var(--tape)}
+.notice{border:2px solid var(--tape);padding:1rem 1.2rem;font-size:.95rem;margin-top:2rem}
+.project{max-width:860px;margin:4rem auto 0;padding:0 6vw}
+.project-card{border:3px solid var(--ink);padding:1.5rem;background:var(--tape);color:#1b1a17;transform:rotate(-.6deg)}
+.project-card h2{font-size:1.5rem;border-left-color:#1b1a17;margin-bottom:1rem}
+.project-card dl{margin:0;display:grid;grid-template-columns:max-content 1fr;gap:.4rem 1.2rem;font-size:1rem}
+.project-card dt{font-family:"Courier New",monospace;font-weight:700}
+.project-card dd{margin:0}
+.project-card ul{margin:0;padding:0;list-style:none}
+@media (max-width:520px){.project-card dl{grid-template-columns:1fr}}
+footer{padding:3rem 6vw;text-align:center;color:var(--gray);font-size:.85rem;font-family:"Courier New",monospace}
+a:focus-visible{outline:3px solid var(--tape);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media (max-width:520px){.albums li{grid-template-columns:1fr;gap:.2rem}}
 </style>
 </head>
-
 <body>
 
-<h1>ELOTITOS VIBES</h1>
-<div class="sub">
-El mejor sabor en elotes, esquites y más.
+<header>
+  <h1>NIRVANA<span>Aberdeen, Washington · 1987–1994</span></h1>
+  <p class="tagline">Three musicians from a logging town who changed 1990s rock.</p>
+</header>
+
+<nav aria-label="Sections">
+  <a href="#band">The band</a>
+  <a href="#albums">Albums</a>
+  <a href="#kurt">Kurt Cobain</a>
+  <a href="#death">April 1994</a>
+  <a href="#legacy">Legacy</a>
+</nav>
+
+<main>
+
+<section id="band">
+  <h2>The band</h2>
+  <p>Nirvana formed in 1987 in Aberdeen, a small town in Washington state, when singer and guitarist Kurt Cobain teamed up with bassist Krist Novoselic. After several drummers, Dave Grohl joined in 1990 and completed the classic lineup.</p>
+  <p>Signed to the independent label Sub Pop, they released their first album and became a central band of the Seattle scene, blending the force of punk with pop melodies.</p>
+  <div class="members">
+    <div class="member"><h3>Kurt Cobain</h3><p>Vocals, guitar and main songwriter.</p></div>
+    <div class="member"><h3>Krist Novoselic</h3><p>Bass.</p></div>
+    <div class="member"><h3>Dave Grohl</h3><p>Drums, from 1990.</p></div>
+  </div>
+</section>
+
+<section id="albums">
+  <h2>Key albums</h2>
+  <ul class="albums">
+    <li><span class="date">1989</span><div><b>Bleach</b><span>Debut on Sub Pop: raw, heavy sound.</span></div></li>
+    <li><span class="date">1991</span><div><b>Nevermind</b><span>Features "Smells Like Teen Spirit." It changed everything and made them global stars.</span></div></li>
+    <li><span class="date">1993</span><div><b>In Utero</b><span>A rougher, more direct record, produced by Steve Albini.</span></div></li>
+    <li><span class="date">1994</span><div><b>MTV Unplugged in New York</b><span>Acoustic concert recorded in November 1993 and released after Kurt's death.</span></div></li>
+  </ul>
+</section>
+
+<section id="kurt">
+  <h2>Kurt Cobain</h2>
+  <p>Kurt Donald Cobain was born on February 20, 1967, in Aberdeen. He grew up in a modest home marked by his parents' divorce, and found in music an escape from a young age.</p>
+  <p>With Nirvana he went from the underground scene to global fame almost overnight. He was uncomfortable with that fame and with the role of "voice of a generation" that the media gave him.</p>
+  <p>For years he struggled with chronic stomach pain, drug problems and depression, which he himself mentioned in interviews. He married singer Courtney Love in 1992, and that year their daughter, Frances Bean, was born.</p>
+</section>
+
+<section id="death" class="death">
+  <h2>April 1994</h2>
+  <div class="timeline">
+    <div><span class="date">March 1994</span>During the European tour, Kurt suffers an overdose of medication and alcohol in Rome. The tour is cancelled shortly after.</div>
+    <div><span class="date">March 30, 1994</span>He enters a rehabilitation program in California, which he leaves a few days later.</div>
+    <div><span class="date">April 8, 1994</span>An electrician who came to his Seattle home finds him dead. He was 27.</div>
+  </div>
+  <p>Authorities concluded that Kurt Cobain took his own life, and that the death had occurred a few days before he was found, around April 5. He left a note.</p>
+  <p>His death shook an entire generation. Thousands of people gathered in Seattle for a public vigil, and his name became part of the so-called "27 Club," a popular expression for musicians who died at that age.</p>
+  <p>Over the years alternative theories have circulated, but the official conclusion remains suicide.</p>
+  <p class="notice">Kurt Cobain's death is a sensitive subject. If you are going through a hard time or thinking about harming yourself, talking to someone you trust or contacting a support service in your country can make a difference.</p>
+</section>
+
+<section id="legacy">
+  <h2>Legacy</h2>
+  <p>Nirvana recorded only three studio albums, but they brought alternative music to the mainstream and opened the door for a whole generation of bands.</p>
+  <p>Krist Novoselic and Dave Grohl continued in music; Grohl founded Foo Fighters in 1994. In 2014, Nirvana was inducted into the Rock and Roll Hall of Fame in its first year of eligibility.</p>
+  <details>
+    <summary>Quick facts</summary>
+    <p>Formed: Aberdeen, Washington, 1987.<br>Disbanded: 1994, after the death of Kurt Cobain.<br>Studio albums: Bleach, Nevermind, In Utero.</p>
+  </details>
+</section>
+
+</main>
+
+<div class="project">
+  <div class="project-card">
+    <h2>English project</h2>
+    <dl>
+      <dt>Students</dt>
+      <dd>
+        <ul>
+          <li>Aldo Yahir Santos Hernández (roll no. 25)</li>
+          <li>Alan Jhonathan Guzman Martínez (roll no. 9)</li>
+        </ul>
+      </dd>
+      <dt>School</dt>
+      <dd>Escuela Experimental Vespertina</dd>
+      <dt>Date</dt>
+      <dd>December 7, 2026</dd>
+    </dl>
+  </div>
 </div>
 
-<div class="contenedor">
-    <img src="menupage1.png" class="imagen-menu">
-    <img src="menupage2.png" class="imagen-menu">
-</div>
-
-<div class="footer">
-© 2026 Elotitos Vibes
-</div>
+<footer>An informational page about Nirvana. Made with love by fans.</footer>
 
 </body>
 </html>
-
+```
